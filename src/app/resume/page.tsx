@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { JSX } from "react/jsx-runtime";
 
 import Home from '../pages/Home'
 import About from '../pages/About';
 import Experience from '../pages/Experience';
+import Highlights from '../pages/Highlights';
 import Projects from '../pages/Projects';
 
 const Navigation = ({ setActiveSection }: { setActiveSection: (section: string) => void }) => (
@@ -39,6 +40,14 @@ const Navigation = ({ setActiveSection }: { setActiveSection: (section: string) 
       </li>
       <li>
         <button
+          onClick={() => setActiveSection("highlights")}
+          className="text-green-500 hover:text-green-700 font-semibold"
+        >
+          DESTAQUES
+        </button>
+      </li>
+      <li>
+        <button
           onClick={() => setActiveSection("projects")}
           className="text-green-500 hover:text-green-700 font-semibold"
         >
@@ -51,6 +60,12 @@ const Navigation = ({ setActiveSection }: { setActiveSection: (section: string) 
 
 const Sidebar: React.FC = () => {
   const [activeSection, setActiveSection] = useState<string>("home");
+  const [isFadingIn, setIsFadingIn] = useState(false);
+
+  useEffect(() => {
+    setIsFadingIn(true);
+  }, []);
+
   const renderSection = () => {
     switch (activeSection) {
       case "home":
@@ -59,6 +74,8 @@ const Sidebar: React.FC = () => {
         return <About />;
       case "experience":
         return <Experience />;
+      case "highlights":
+        return <Highlights />;
       case "projects":
         return <Projects />;
       default:
@@ -67,7 +84,11 @@ const Sidebar: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen bg-gray-100 text-gray-800 font-mono">
+    <div
+      className={`flex min-h-screen bg-gray-100 text-gray-800 font-mono transition-opacity duration-1000 ${
+        isFadingIn ? "opacity-100" : "opacity-0"
+      }`}
+    >
       <Navigation setActiveSection={setActiveSection} />
       <div className="flex-1 p-4">{renderSection()}</div>
     </div>
