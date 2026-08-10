@@ -127,6 +127,22 @@ const ProjectsPage: React.FC = () => {
       ],
     },
     {
+      title: "GestorTrip - Landing Page",
+      projectType: "Landing Page Institucional para Software de Gerenciamento de Viagens",
+      description: `
+        A landing page do GestorTrip foi desenvolvida com o objetivo de apresentar o software de gerenciamento de viagens, destacando suas funcionalidades, benefícios e diferenciais. O design da página é moderno, responsivo e intuitivo, proporcionando uma experiência agradável para os visitantes.
+      `,
+      repositoryLink: "https://github.com/ghenosec/gestortrip",
+      technologies: [
+        { name: "React", link: "https://react.dev/" },
+        { name: "Nextjs", link: "https://nextjs.org/" },
+        { name: "Typescript", link: "https://www.typescriptlang.org/" },
+        { name: "TailwindCSS", link: "https://tailwindcss.com/" },
+        { name: "Vercel", link: "https://vercel.com/" },
+      ],
+    },
+  
+    {
       title: "GestorTrip",
       projectType: "Solução Executável para Desktop sem uso de Internet",
       description: `
