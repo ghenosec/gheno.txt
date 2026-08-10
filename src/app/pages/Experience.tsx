@@ -11,22 +11,21 @@ const ExperiencePage: React.FC = () => {
     {
       title: "Folhastech (Startup Própria) ",
       start: "2022-10",
-      end: "Presente",
+      end: "2026-06",
       jobTitle: "Co-fundador e Desenvolvedor de Software",
       jobType: "Sob demanda",
       jobLocation: "Cascavel/PR - Remoto",
       companyDescription: `
         A Folhastech é uma Startup que eu e meus amigos fundamos em 2022.
-        A empresa tem como objetivo desenvolver soluções de software e hardware
-        para o setor do agro. O principal objetivo é ajudar os agricultores a
-        aumentar sua produtividade e reduzir seus custos. A empresa ainda está
-        no estágio inicial, com produtos sendo desevolvidos e testes em andamento.
+        A empresa tinha como objetivo desenvolver soluções de software e hardware
+        para o setor do agro. O principal objetivo era ajudar os agricultores a
+        aumentar sua produtividade e reduzir seus custos.
       `,
       roleDescription: `
-        Atuo no desenvolvimento e evolução de soluções digitais voltadas ao agronegócio,
+        Atuei no desenvolvimento e evolução de soluções digitais voltadas ao agronegócio,
         participando da construção de interfaces web com React, Next.js, Angular e TypeScript. 
-        Sou responsável por testes, validação de funcionalidades e identificação de melhorias, contribuindo para a qualidade e usabilidade dos produtos. 
-        Também participo do levantamento de requisitos, análise de feedbacks de usuários e colaboração com equipes multidisciplinares no desenvolvimento da plataforma Hidros.
+        Era responsável por testes, validação de funcionalidades e identificação de melhorias, contribuindo para a qualidade e usabilidade dos produtos. 
+        Também participei do levantamento de requisitos, análise de feedbacks de usuários e colaboração com equipes multidisciplinares no desenvolvimento da plataforma Hidros.
         Além disso, participei de programas de inovação, hackathons, validações em campo e iniciativas de empreendedorismo tecnológico,
         incluindo projetos reconhecidos em competições e programas de aceleração.
       `,
