@@ -4,9 +4,12 @@ import React, { useState, useEffect } from "react";
 const skills = [
   "React",
   "Next.js",
+  "JavaScript",
   "Typescript",
   "TailwindCSS",
   "Node.js",
+  "Java",
+  "Python",
   "Angular",
   "NestJS",
   "SQL",
@@ -131,12 +134,14 @@ const About = () => {
               </div>
 
               <p className="mt-6">
-                Engenheiro de Software com interesse em desenvolvimento de software, produtos digitais e inovação tecnológica.
-                Ao longo da minha trajetória participei do desenvolvimento de aplicações web, sistemas SaaS e projetos voltados ao agronegócio, atuando em diferentes etapas do ciclo de desenvolvimento.
-                Atualmente sou cofundador da Folhastech, startup de tecnologia para o agronegócio, onde participo da evolução de soluções de monitoramento inteligente para hidroponias. Minha atuação envolve testes, validação de funcionalidades, identificação e correção de problemas, documentação, melhoria contínua do produto e desenvolvimento de novas funcionalidades em colaboração com a equipe.
-                Também participei de hackathons, programas de inovação e iniciativas de empreendedorismo tecnológico, experiências que fortaleceram minhas habilidades em resolução de problemas, trabalho em equipe e desenvolvimento de produtos.
-                Tenho experiência com React, Next.js, Angular, Node.js, TypeScript e tecnologias modernas para desenvolvimento web.
-              </p>
+                Sou Engenheiro de Software com foco em desenvolvimento Full Stack e experiência na construção de aplicações web, sistemas SaaS, APIs e produtos digitais.
+
+                Trabalho com tecnologias como React, Next.js, Angular, TypeScript, Node.js, NestJS, Java e Python, além de bancos de dados SQL e NoSQL. Gosto de atuar em diferentes etapas do desenvolvimento, desde a definição de requisitos e arquitetura até implementação, testes, integração e deploy.
+
+                Fui cofundador e desenvolvedor da Folhastech, startup agtech onde participei da criação e evolução da plataforma Hidros, uma solução de monitoramento inteligente para hidroponias. A experiência envolveu desenvolvimento de funcionalidades, validações em ambiente real, contato com usuários e evolução contínua do produto.
+
+                Também desenvolvo projetos próprios envolvendo inteligência artificial, aplicações web e desktop, APIs, autenticação, pagamentos e serviços em nuvem. Busco construir soluções bem estruturadas que resolvam problemas reais e, atualmente, estou aberto a novas oportunidades em Desenvolvimento e Engenharia de Software.
+                  </p>
             </div>
 
             <div className="absolute top-0 right-0 flex gap-5 p-4 items-center">
@@ -281,7 +286,7 @@ const About = () => {
             </div>
 
             <iframe
-              src="https://drive.google.com/file/d/16Dk9aCP-_1QsTRGA9xLqZa9te1pQqlMM/preview"
+              src="https://drive.google.com/file/d/1ChqVlyZ8S9PQeHRV2f3_JDfdCTrSpEjM/preview"
               className="flex-1 w-full rounded-b-lg"
               allow="autoplay"
               title="Currículo"
