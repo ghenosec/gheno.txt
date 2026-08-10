@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import BiosLoader from "../components/BiosLoader";
 
+const START_TRANSITION_MS = 1000;
+
 const Start = () => {
   const [showStartScreen, setShowStartScreen] = useState(false);
   const [isFadingOut, setIsFadingOut] = useState(false); 
@@ -14,10 +16,14 @@ const Start = () => {
   };
 
   const handleStartClick = () => {
+    if (isFadingOut) {
+      return;
+    }
+
     setIsFadingOut(true); 
     setTimeout(() => {
       router.push("/resume"); 
-    }, 600); 
+    }, START_TRANSITION_MS); 
   };
 
   if (showStartScreen) {
@@ -34,7 +40,8 @@ const Start = () => {
           </p>
           <button
             onClick={handleStartClick}
-            className="border-4 border-white py-2 px-4 hover:bg-white hover:text-black transition"
+            disabled={isFadingOut}
+            className="border-4 border-white py-2 px-4 hover:bg-white hover:text-black transition disabled:cursor-not-allowed disabled:opacity-60"
           >
             START
           </button>
