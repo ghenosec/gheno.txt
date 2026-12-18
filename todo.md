@@ -14,9 +14,9 @@
 
 - Ideias
   - [x] Adicionar redirect para o currículo na web
-  - [ ] Criar tema dark
+  - [x] Criar tema dark
   - [ ] Adicionar um "botão" de fechar o txt
-  - [ ] Deixar a página como se fosse uma janela em txt
+  - [x] Deixar a página como se fosse uma janela em txt
  
 - Bugs
   - [x] Bloquear o scroll na barra sidebar
