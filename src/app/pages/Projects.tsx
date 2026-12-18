@@ -1,497 +1,246 @@
-import { title } from "process";
-import React, { useEffect, useState } from "react";
+"use client";
 
-type Technology = {
-  name: string;
-  link: string;
-};
+import { useState } from "react";
+import Image from "next/image";
+import Modal from "../components/Modal";
+import Icon from "../components/Icon";
+import { Chip, ExternalLink, PageHeader, SectionTitle } from "../components/ui";
+import { projects, type Project } from "@/data/projects";
 
-type ProjectMedia = {
-  type: "image" | "video";
-  src: string;
-  alt: string;
-};
+const host = (url: string) => new URL(url).host.replace(/^www\./, "");
 
-type Project = {
-  title: string;
-  projectType: string;
-  description: string;
-  repositoryLink: string;
-  liveLink?: string;
-  media?: ProjectMedia;
-  technologies: Technology[];
-  version?: Technology[];
-};
-
-const renderProjectMedia = (media?: ProjectMedia) => {
-  if (!media) {
-    return null;
-  }
-
-  if (media.type === "video") {
-    return (
-      <video
-        src={media.src}
-        className="h-full w-full rounded-lg object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        controls
-      >
-        Seu navegador não suporta vídeo HTML5.
-      </video>
-    );
-  }
-
+function Status({ project }: { project: Project }) {
+  if (!project.status) return null;
   return (
-    <img
-      src={media.src}
-      alt={media.alt}
-      className="h-full w-full rounded-lg object-cover"
-    />
+    <span className="inline-flex items-center gap-1.5 rounded border border-line px-1.5 py-0.5 text-[10px] uppercase tracking-widest text-muted">
+      <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+      {project.status}
+    </span>
   );
-};
+}
 
-const ProjectsPage: React.FC = () => {
-  const [isFadingIn, setIsFadingIn] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
-  useEffect(() => {
-    setIsFadingIn(true);
-  }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setSelectedProject(null);
-      }
-    };
-
-    if (selectedProject) {
-      document.addEventListener("keydown", handleKeyDown);
-    }
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [selectedProject]);
-
-  const projects: Project[] = [
-    {
-      title: "cvPERFEITO",
-      projectType:
-        "SaaS Web com Inteligência Artificial para Análise e Otimização de Currículos",
-      description: `
-        O cvPERFEITO é uma plataforma web desenvolvida para auxiliar profissionais a criarem currículos mais estratégicos, modernos e otimizados para processos seletivos automatizados (ATS). O sistema utiliza inteligência artificial para analisar currículos enviados pelos usuários, identificar pontos de melhoria e sugerir otimizações relacionadas à estrutura, clareza, palavras-chave, organização e boas práticas do mercado.
-        A plataforma foi criada com foco em aumentar as chances dos candidatos em recrutamentos, oferecendo análises inteligentes, correções automáticas e sugestões profissionais personalizadas para diferentes áreas e níveis de experiência. Além disso, o sistema busca transformar currículos comuns em versões mais atrativas e compatíveis com os filtros utilizados por empresas e recrutadores.
-        O projeto conta com uma arquitetura moderna e escalável, utilizando tecnologias atuais no frontend e backend, proporcionando uma experiência rápida, responsiva e intuitiva para o usuário.
-      `,
-      repositoryLink: "https://github.com/ghenosec/cvPERFEITO",
-      liveLink: "https://cv-perfeito.vercel.app/",
-      technologies: [
-        { name: "Angular", link: "https://angular.dev/" },
-        { name: "NestJS", link: "https://nestjs.com/" },
-        { name: "Typescript", link: "https://www.typescriptlang.org/" },
-        { name: "TailwindCSS", link: "https://tailwindcss.com/" },
-        { name: "Prisma ORM", link: "https://www.prisma.io/" },
-        { name: "PostgreSQL", link: "https://www.postgresql.org/" },
-        { name: "Neon", link: "https://neon.tech/" },
-        { name: "OpenAI API", link: "https://platform.openai.com/" },
-        { name: "JWT", link: "https://jwt.io/" },
-        { name: "Zod", link: "https://zod.dev/" },
-        { name: "Render", link: "https://render.com/" },
-        { name: "Vercel", link: "https://vercel.com/" },
-      ],
-    },
-    {
-      title: "Landing Page cvPERFEITO",
-      projectType:
-        "Landing Page Institucional para Plataforma SaaS com Inteligência Artificial",
-      description: `
-        A Landing Page do cvPERFEITO foi desenvolvida com foco em conversão, apresentação do produto e fortalecimento da identidade visual da plataforma. O objetivo principal é demonstrar de forma clara e moderna como a inteligência artificial do sistema auxilia usuários na criação de currículos mais profissionais, otimizados para ATS e alinhados às melhores práticas do mercado.
-        O projeto foi pensado para oferecer uma experiência visual moderna, responsiva e intuitiva, utilizando uma interface limpa e estratégica para destacar os benefícios da plataforma, funcionalidades principais, diferenciais competitivos e chamadas para ação. A página também possui foco em performance, SEO e adaptação para diferentes dispositivos, garantindo acessibilidade e carregamento rápido.
-        Além da apresentação institucional do SaaS, a landing page foi construída para maximizar conversões de usuários interessados, utilizando seções estratégicas como apresentação de funcionalidades, benefícios, planos, depoimentos e integração visual com a identidade do produto.
-      `,
-      repositoryLink: "https://github.com/ghenosec/cvperfeito-landing",
-      liveLink: "https://cvperfeito-page.vercel.app/",
-      technologies: [
-        { name: "Next.js", link: "https://nextjs.org/" },
-        { name: "React", link: "https://react.dev/" },
-        { name: "Typescript", link: "https://www.typescriptlang.org/" },
-        { name: "TailwindCSS", link: "https://tailwindcss.com/" },
-        { name: "Framer Motion", link: "https://www.framer.com/motion/" },
-        { name: "Shadcn/UI", link: "https://ui.shadcn.com/" },
-        { name: "Lucide React", link: "https://lucide.dev/" },
-        { name: "Vercel", link: "https://vercel.com/" },
-      ],
-    },
-    {
-      title: "GestorTrip - Landing Page",
-      projectType: "Landing Page Institucional para Software de Gerenciamento de Viagens",
-      description: `
-        A landing page do GestorTrip foi desenvolvida com o objetivo de apresentar o software de gerenciamento de viagens, destacando suas funcionalidades, benefícios e diferenciais. O design da página é moderno, responsivo e intuitivo, proporcionando uma experiência agradável para os visitantes.
-      `,
-      repositoryLink: "https://github.com/ghenosec/gestortrip",
-      technologies: [
-        { name: "React", link: "https://react.dev/" },
-        { name: "Nextjs", link: "https://nextjs.org/" },
-        { name: "Typescript", link: "https://www.typescriptlang.org/" },
-        { name: "TailwindCSS", link: "https://tailwindcss.com/" },
-        { name: "Vercel", link: "https://vercel.com/" },
-      ],
-    },
-  
-    {
-      title: "GestorTrip",
-      projectType: "Solução Executável para Desktop sem uso de Internet",
-      description: `
-        O GestorTrip é um software de gerenciamento de viagens desenvolvido através da demanda de uma cliente. Ela tinha como objetivo sair do Excel e desejava uma solução para atender às necessidades da sua agência de viagens. O aplicativo é uma solução abrangente para a gestão de viagens, oferecendo recursos como cadastro de clientes, controle financeiro e geração de relatórios. O software é projetado para ser fácil de usar, mesmo para aqueles sem experiência técnica, e é acessível offline, permitindo que os usuários acessem suas informações a qualquer momento, mesmo sem conexão com a internet.
-      `,
-      repositoryLink: "https://github.com/ghenosec/gestortrip",
-      technologies: [
-        { name: "React", link: "https://react.dev/" },
-        { name: "Nextjs", link: "https://nextjs.org/" },
-        { name: "Typescript", link: "https://www.typescriptlang.org/" },
-        { name: "TailwindCSS", link: "https://tailwindcss.com/" },
-        { name: "Radix UI", link: "https://www.radix-ui.com/" },
-        { name: "Zod", link: "https://zod.dev/" },
-        { name: "Recharts", link: "https://recharts.org/" },
-        { name: "React-hook-form", link: "https://react-hook-form.com/" },
-        { name: "Date-fns", link: "https://date-fns.org/" },
-        { name: "SQLite", link: "https://www.sqlite.org/index.html" },
-        { name: "Electronjs", link: "https://www.electronjs.org/" },
-      ],
-    },
-    {
-      title: "Landing Page - GestorTrip",
-      projectType: "Landing Page",
-      description: `
-        Landing Page do software GestorTrip, que é um software de gerenciamento de viagens desenvolvido para atender às necessidades de uma agência de viagens. A landing page tem como objetivo apresentar o software, suas funcionalidades e benefícios para potenciais clientes, incentivando-os a conhecer mais sobre o produto e a entrar em contato para adquirir ou solicitar uma demonstração.
-      `,
-      repositoryLink: "https://github.com/ghenosec/gestortrip-landing",
-      liveLink: "https://gestortrip.app/",
-      technologies: [
-        { name: "React", link: "https://react.dev/" },
-        { name: "Nextjs", link: "https://nextjs.org/" },
-        { name: "TailwindCSS", link: "https://tailwindcss.com/" },
-        { name: "Vercel", link: "https://vercel.com/" },
-      ],
-    },
-    {
-      title: "Scuba Cat",
-      projectType: "Visão Computacional",
-      description: `
-        Aplicação em Python que utiliza visão computacional para detectar um gesto específico com as mãos e o rosto. Quando o gesto é reconhecido, um GIF é exibido na tela em tempo real.`,
-      repositoryLink: "https://github.com/ghenosec/scuba_cat",
-      technologies: [
-        { name: "Python", link: "https://www.python.org/" },
-        { name: "OpenCV", link: "https://opencv.org/" },
-        { name: "MediaPipe", link: "https://developers.google.com/mediapipe" },
-        { name: "NumPy", link: "https://numpy.org/" },
-        { name: "Pillow", link: "https://python-pillow.org/" },
-      ],
-    },
-    {
-      title: "Me lemraai - Solução PWA para Gerenciamento de Lembretes",
-      projectType: "Solução PWA para Web e Mobile",
-      description: `
-       Sistema PWA com objetivo em salvar e lembrar lembretes, apertou -> falou -> lembrete criado em 2 segundos em qualquer lugar.
-      `,
-      repositoryLink: "https://github.com/ghenosec/melembraai",
-      liveLink: "https://melembraai.netlify.app/",
-      technologies: [
-        { name: "React", link: "https://react.dev/" },
-        { name: "Nextjs", link: "https://nextjs.org/" },
-        { name: "Typescript", link: "https://www.typescriptlang.org/" },
-        { name: "TailwindCSS", link: "https://tailwindcss.com/" },
-        { name: "Groq", link: "https://groq.com/" },
-        { name: "Netlify", link: "https://www.netlify.com/" },
-      ],
-    },
-    {
-      title: "Todo List - PWA",
-      projectType: "Solução Web e Mobile",
-      description: `
-        Minha mãe precisava de uma aplicação simples para gerenciar suas tarefas diárias, então decidi criar um Todo list para atender a essa necessidade, aproveitando também para aprender sobre Progressive Web Apps (PWA).
-      `,
-      repositoryLink: "https://github.com/ghenosec/todo-pwa",
-      technologies: [
-        { name: "React", link: "https://react.dev/" },
-        { name: "Nextjs", link: "https://nextjs.org/" },
-        { name: "Typescript", link: "https://www.typescriptlang.org/" },
-        {
-          name: "LocalStorage",
-          link: "https://developer.mozilla.org/pt-BR/docs/Web/API/Window/localStorage",
-        },
-        { name: "TailwindCSS", link: "https://tailwindcss.com/" },
-        { name: "Vercel", link: "https://vercel.com/" },
-        { name: "PWA", link: "https://web.dev/progressive-web-apps/" },
-      ],
-    },
-    {
-      title: "Cogumelo Filmes",
-      projectType: "Landing Page",
-      description: `
-        Landing Page para a Cogumelo Filmes, empresa de produção audiovisual especializada em filmes publicitários, produções independentes e pós-produção.
-      `,
-      repositoryLink: "https://github.com/ghenosec/cogumelo-filmes",
-      technologies: [
-        { name: "React", link: "https://react.dev/" },
-        { name: "Nextjs", link: "https://nextjs.org/" },
-        { name: "Typescript", link: "https://www.typescriptlang.org/" },
-        { name: "TailwindCSS", link: "https://tailwindcss.com/" },
-        { name: "Vercel", link: "https://vercel.com/" },
-      ],
-    },
-    {
-      title: "IZcode",
-      projectType: "Landing Page",
-      description: `
-        Landing page da software house IZcode, que oferece serviços de desenvolvimento web.
-      `,
-      repositoryLink: "https://github.com/ghenosec/siteizcode",
-      technologies: [
-        { name: "React", link: "https://react.dev/" },
-        { name: "Nextjs", link: "https://nextjs.org/" },
-        { name: "Typescript", link: "https://www.typescriptlang.org/" },
-        { name: "TailwindCSS", link: "https://tailwindcss.com/" },
-        { name: "Vercel", link: "https://vercel.com/" },
-      ],
-    },
-    {
-      title: "GYM Strong",
-      projectType: "Landing Page",
-      description: `
-        Landing page de uma academia fictícia desenvolvida para prática e aprendizado de desenvolvimento web.
-      `,
-      repositoryLink: "https://github.com/ghenosec/gym-page",
-      technologies: [
-        { name: "React", link: "https://react.dev/" },
-        { name: "Nextjs", link: "https://nextjs.org/" },
-        { name: "Typescript", link: "https://www.typescriptlang.org/" },
-        { name: "TailwindCSS", link: "https://tailwindcss.com/" },
-        { name: "Vercel", link: "https://vercel.com/" },
-      ],
-    },
-    {
-      title: "Gheno.txt",
-      projectType: "Portfólio Pessoal e Currículo",
-      description: `
-        Meu portfólio pessoal e currículo, inspirado em sistemas operacionais antigos.
-        No projeto, é possível encontrar informações sobre mim, meus projetos e experiências. Nesse momento você está visualizando o projeto.
-      `,
-      repositoryLink: "https://github.com/ghenosec/gheno.txt",
-      technologies: [
-        { name: "React", link: "https://react.dev/" },
-        { name: "Nextjs", link: "https://nextjs.org/" },
-        { name: "Typescript", link: "https://www.typescriptlang.org/" },
-        { name: "TailwindCSS", link: "https://tailwindcss.com/" },
-        { name: "PostCSS", link: "https://postcss.org/" },
-        { name: "Vercel", link: "https://vercel.com/" },
-      ],
-    },
-    {
-      title: "Go Opportunities",
-      projectType: "API de Oportunidades de Emprego",
-      description: `
-        Uma API moderna de oportunidades de emprego construída usando Golang. A API é desenvolvida por Go-Gin como roteador, GoORM para comunicação de banco de dados, SQLite como banco de dados e Swagger para documentação e teste de API.
-        O projeto segue uma estrutura de pacotes moderna para manter a base de código organizada e de fácil manutenção.
-      `,
-      repositoryLink: "https://github.com/ghenosec/gopportunities",
-      technologies: [
-        { name: "GoLang", link: "https://go.dev/" },
-        { name: "SQLite", link: "https://www.sqlite.org/index.html" },
-        { name: "Swagger", link: "https://swagger.io/" },
-        { name: "Docker", link: "https://docs.docker.com/" },
-        { name: "Docker Compose", link: "https://docs.docker.com/compose/" },
-      ],
-    },
-    {
-      title: "Toca Secreta",
-      projectType: "Checkout de Vendas",
-      description: `
-        Checkout de vendas de uma loja de info produto, demonstrando mais detalhes e chamando a atenção do usuário.
-      `,
-      repositoryLink: "https://github.com/ghenosec/toca-secreta",
-      technologies: [
-        { name: "React", link: "https://react.dev/" },
-        { name: "Nextjs", link: "https://nextjs.org/" },
-        { name: "Typescript", link: "https://www.typescriptlang.org/" },
-        { name: "TailwindCSS", link: "https://tailwindcss.com/" },
-        { name: "Vercel", link: "https://vercel.com/" },
-      ],
-    },
-    {
-      title: "GhenoTweaks",
-      projectType: "Ferramenta para otimização do sistema OS Windows",
-      description: `
-        Uma ferramenta projetada para otimizar o desempenho e a eficiência do sistema operacional Windows.
-      `,
-      repositoryLink: "https://github.com/ghenosec/ghenotweaks",
-      technologies: [{ name: "Python", link: "https://www.python.org/" }],
-      version: [
-        { name: "Linux", link: "https://github.com/ghenosec/ghenotweaks-ubuntu" },
-      ],
-    },
-  ];
-
+/** Capa do projeto dentro de uma "janela de navegador" — ou um terminal, quando não há imagem pública. */
+function Preview({ project }: { project: Project }) {
   return (
-    <div className="p-8">
-      <h1 className="mb-6 text-3xl font-bold">Meus Projetos</h1>
-
-      <div className="flex flex-col gap-6">
-        {projects.map((project) => (
-          <article
-            key={project.title}
-            role="button"
-            tabIndex={0}
-            aria-label={`Abrir projeto ${project.title}`}
-            onClick={() => setSelectedProject(project)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                setSelectedProject(project);
-              }
-            }}
-            className={`group flex cursor-pointer flex-col gap-4 rounded-lg border p-4 shadow-md transition-all duration-300 hover:border-green-500 hover:bg-green-50 focus:outline-none focus:ring-2 focus:ring-green-500 ${
-              isFadingIn ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            <header className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <h2 className="text-2xl font-bold transition-colors duration-300 group-hover:text-green-800">
-                  {project.title}
-                </h2>
-                <p className="text-sm text-gray-400">{project.projectType}</p>
-              </div>
-
-              <span className="text-sm font-semibold text-green-500 transition-colors duration-300 group-hover:text-green-700">
-                Ver detalhes
-              </span>
-            </header>
-
-            <section>
-              <h3 className="text-lg font-semibold">Descrição:</h3>
-              <p className="whitespace-pre-line leading-relaxed">
-                {project.description.trim()}
-              </p>
-            </section>
-          </article>
-        ))}
+    <div className="overflow-hidden border-b border-line bg-raised">
+      <div className="flex items-center gap-2 border-b border-line px-3 py-1.5 text-[10px] text-muted">
+        <span className="flex gap-1" aria-hidden="true">
+          <span className="h-1.5 w-1.5 rounded-full bg-line" />
+          <span className="h-1.5 w-1.5 rounded-full bg-line" />
+          <span className="h-1.5 w-1.5 rounded-full bg-line" />
+        </span>
+        <span className="truncate">{project.live ? host(project.live) : `~/projetos/${project.slug}`}</span>
       </div>
-
-      {selectedProject && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-          onClick={() => setSelectedProject(null)}
-        >
-          <div
-            className="flex max-h-[88vh] w-11/12 max-w-5xl flex-col overflow-hidden rounded-lg bg-white text-gray-800 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4 border-b p-4">
-              <div>
-                <h3 className="text-2xl font-bold">
-                  {selectedProject.title}
-                </h3>
-                <p className="text-sm text-gray-400">
-                  {selectedProject.projectType}
-                </p>
-              </div>
-
-              <button
-                onClick={() => setSelectedProject(null)}
-                aria-label="Fechar projeto"
-                className="p-2 text-2xl leading-none text-gray-500 transition-colors duration-300 hover:text-gray-800"
-              >
-                x
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto p-4 md:p-6">
-              {selectedProject.media && (
-                <section className="mb-6 aspect-video max-h-[420px] overflow-hidden rounded-lg bg-gray-100">
-                  {renderProjectMedia(selectedProject.media)}
-                </section>
-              )}
-
-              <section className="mb-6">
-                <h4 className="mb-2 text-lg font-semibold">Descrição:</h4>
-                <p className="whitespace-pre-line leading-relaxed">
-                  {selectedProject.description.trim()}
-                </p>
-              </section>
-
-              {selectedProject.version &&
-                Array.isArray(selectedProject.version) &&
-                selectedProject.version.length > 0 && (
-                  <section className="mb-6">
-                    <h4 className="mb-2 text-lg font-semibold">Versão:</h4>
-                    <ul className="list-disc space-y-1 pl-5">
-                      {selectedProject.version.map((otherVersion) => (
-                        <li key={otherVersion.name}>
-                          <a
-                            href={otherVersion.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-green-500 transition-colors duration-300 hover:text-green-700"
-                          >
-                            {otherVersion.name}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-
-              <section>
-                <h4 className="mb-3 text-lg font-semibold">
-                  Tecnologias usadas:
-                </h4>
-                <ul className="flex flex-wrap gap-3">
-                  {selectedProject.technologies.map((tech) => (
-                    <li key={tech.name}>
-                      <a
-                        href={tech.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex rounded-lg bg-green-500 px-3 py-1 text-sm text-white transition-colors duration-300 hover:bg-green-700"
-                      >
-                        {tech.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </div>
-
-            <div className="flex flex-col gap-3 border-t p-4 sm:flex-row sm:justify-end">
-              {selectedProject.liveLink && (
-                <a
-                  href={selectedProject.liveLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-lg bg-green-500 px-4 py-2 text-center font-semibold text-white transition-colors duration-300 hover:bg-green-700"
-                >
-                  Acessar site
-                </a>
-              )}
-
-              <a
-                href={selectedProject.repositoryLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-lg border border-green-500 px-4 py-2 text-center font-semibold text-green-600 transition-colors duration-300 hover:bg-green-50 hover:text-green-800"
-              >
-                Acessar código fonte
-              </a>
-            </div>
-          </div>
+      {project.image ? (
+        <Image
+          src={project.image}
+          alt={`Captura de tela de ${project.name}`}
+          width={1280}
+          height={800}
+          sizes="(min-width: 1024px) 480px, 100vw"
+          className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+        />
+      ) : (
+        <div className="flex aspect-[16/10] flex-col justify-center gap-1.5 bg-[#0b0d0b] p-6 font-mono text-xs text-neutral-400">
+          <p>
+            <span className="text-retroGreen">$</span> cat {project.slug}/stack
+          </p>
+          {project.stack.slice(0, 5).map((t) => (
+            <p key={t} className="pl-3">
+              <span className="text-neutral-600">›</span> {t}
+            </p>
+          ))}
+          {project.note && (
+            <p className="mt-2 flex items-center gap-2 text-neutral-500">
+              <Icon name="lock" className="h-3.5 w-3.5" /> {project.note.toLowerCase()}
+            </p>
+          )}
         </div>
       )}
     </div>
   );
+}
+
+const Projects = () => {
+  const [selected, setSelected] = useState<Project | null>(null);
+  const featured = projects.filter((p) => p.tier === "featured");
+  const others = projects.filter((p) => p.tier === "other");
+  const archive = projects.filter((p) => p.tier === "archive");
+
+  return (
+    <div>
+      <PageHeader
+        command="ls ~/projetos"
+        title="Projetos"
+        description="Produtos que construí ou ajudo a construir, do SaaS com IA à aplicação desktop offline. Clique em um projeto para ver detalhes."
+      />
+
+      <section aria-labelledby="featured-title">
+        <SectionTitle>
+          <span id="featured-title">Em destaque</span>
+        </SectionTitle>
+        <ul className="grid gap-5 lg:grid-cols-2">
+          {featured.map((p) => (
+            <li key={p.slug}>
+              <button
+                type="button"
+                onClick={() => setSelected(p)}
+                className="group flex h-full w-full flex-col overflow-hidden rounded-lg border border-line bg-surface text-left transition-colors hover:border-accent/50"
+              >
+                <Preview project={p} />
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-lg font-semibold group-hover:text-accent">{p.name}</h3>
+                    <Status project={p} />
+                  </div>
+                  <p className="mt-0.5 text-xs text-muted">{p.type}</p>
+                  <p className="mt-3 font-sans text-sm leading-relaxed text-fg/80">{p.summary}</p>
+                  <span className="mt-auto flex items-center gap-2 pt-4 text-xs text-accent">
+                    Ver detalhes <Icon name="arrow" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mt-14" aria-labelledby="others-title">
+        <SectionTitle>
+          <span id="others-title">Outros projetos</span>
+        </SectionTitle>
+        <ProjectList items={others} onOpen={setSelected} />
+      </section>
+
+      <details className="group mt-8">
+        <summary className="cursor-pointer list-none text-sm text-muted transition-colors hover:text-fg">
+          <span className="text-accent">$</span> ls ~/projetos/arquivo{" "}
+          <span className="text-xs">({archive.length} projetos de estudo e landing pages)</span>
+          <span className="ml-1 inline-block transition-transform group-open:rotate-90">›</span>
+        </summary>
+        <div className="mt-4">
+          <ProjectList items={archive} onOpen={setSelected} />
+        </div>
+      </details>
+
+      <Modal open={!!selected} onClose={() => setSelected(null)} title={selected?.name ?? ""} subtitle={selected?.type}>
+        {selected && <ProjectDetails project={selected} />}
+      </Modal>
+    </div>
+  );
 };
 
-export default ProjectsPage;
+function ProjectList({ items, onOpen }: { items: Project[]; onOpen: (p: Project) => void }) {
+  return (
+    <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line">
+      {items.map((p) => (
+        <li key={p.slug}>
+          <button
+            type="button"
+            onClick={() => onOpen(p)}
+            className="group grid w-full gap-1 px-4 py-3.5 text-left transition-colors hover:bg-raised sm:grid-cols-[11rem_1fr_auto] sm:items-center sm:gap-4"
+          >
+            <span className="font-medium group-hover:text-accent">{p.name}</span>
+            <span className="font-sans text-sm text-muted">{p.summary}</span>
+            <span className="hidden text-xs text-muted sm:block">{p.stack.slice(0, 2).join(" · ")}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ProjectDetails({ project: p }: { project: Project }) {
+  return (
+    <div>
+      {p.image && (
+        <Image
+          src={p.image}
+          alt={`Captura de tela de ${p.name}`}
+          width={1280}
+          height={800}
+          sizes="(min-width: 1024px) 1024px, 100vw"
+          className="aspect-[16/9] w-full border-b border-line object-cover object-top"
+        />
+      )}
+      <div className="grid gap-8 p-5 sm:p-6 md:grid-cols-[1fr_15rem]">
+        <div className="space-y-6 font-sans text-[15px] leading-relaxed text-fg/85">
+          <p>{p.summary}</p>
+          {p.problem && (
+            <div>
+              <h3 className="mb-1.5 font-mono text-xs uppercase tracking-[0.16em] text-muted">Problema</h3>
+              <p>{p.problem}</p>
+            </div>
+          )}
+          {p.role && (
+            <div>
+              <h3 className="mb-1.5 font-mono text-xs uppercase tracking-[0.16em] text-muted">Minha participação</h3>
+              <p>{p.role}</p>
+            </div>
+          )}
+          {p.features && (
+            <div>
+              <h3 className="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-muted">Funcionalidades</h3>
+              <ul className="space-y-1.5 text-sm">
+                {p.features.map((f) => (
+                  <li key={f} className="flex gap-3">
+                    <span className="select-none font-mono text-accent" aria-hidden="true">
+                      ›
+                    </span>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <aside className="space-y-6">
+          {p.status && (
+            <div>
+              <h3 className="mb-2 text-xs uppercase tracking-[0.16em] text-muted">Status</h3>
+              <Status project={p} />
+            </div>
+          )}
+          {p.stack.length > 0 && (
+            <div>
+              <h3 className="mb-2 text-xs uppercase tracking-[0.16em] text-muted">Tecnologias</h3>
+              <ul className="flex flex-wrap gap-1.5">
+                {p.stack.map((t) => (
+                  <Chip key={t}>{t}</Chip>
+                ))}
+              </ul>
+            </div>
+          )}
+          <div>
+            <h3 className="mb-2 text-xs uppercase tracking-[0.16em] text-muted">Links</h3>
+            <div className="flex flex-col items-start gap-2">
+              {p.live && (
+                <ExternalLink href={p.live} variant="primary">
+                  Acessar aplicação
+                </ExternalLink>
+              )}
+              {p.repo && (
+                <ExternalLink href={p.repo} icon="github">
+                  Código-fonte
+                </ExternalLink>
+              )}
+              {p.extraLinks?.map((l) => (
+                <ExternalLink key={l.href} href={l.href}>
+                  {l.label}
+                </ExternalLink>
+              ))}
+              {p.note && (
+                <p className="flex items-center gap-2 text-xs text-muted">
+                  <Icon name="lock" className="h-3.5 w-3.5" /> {p.note}
+                </p>
+              )}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+export default Projects;

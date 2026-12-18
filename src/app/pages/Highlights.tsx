@@ -1,90 +1,68 @@
-import React, { useEffect, useState } from "react";
+"use client";
 
-type Highlight = {
-  title: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-};
+import { useState } from "react";
+import Image from "next/image";
+import Modal from "../components/Modal";
+import { PageHeader } from "../components/ui";
+import { highlights, type Highlight } from "@/data/highlights";
 
-const highlights: Highlight[] = [
-  {
-    title: "Folhastech no Rocket Agro",
-    description:
-      "2º lugar na órbita Agro e Negócio, com participação da startup em um programa de inovação voltado ao agronegócio, conectando tecnologia, validação de mercado e desenvolvimento de produto.",
-    image: "/highlights/rocket.png",
-    imageAlt: "Matéria sobre a Folhastech no Rocket Agro",
-  },
-  {
-    title: "Validação na Fazenda Escola",
-    description:
-      "Visita e validação em ambiente real de hidroponia, acompanhando a operação de perto para entender necessidades do campo e evoluir a solução com base em uso prático.",
-    image: "/highlights/fazendaescola.png",
-    imageAlt: "Equipe da Folhastech na Fazenda Escola",
-  },
-  {
-    title: "Hackathon Show Rural Coopavel",
-    description:
-      "Conquista em hackathon voltado ao agro, desenvolvendo uma solução em equipe, apresentando o projeto para avaliadores e sendo reconhecido pela proposta criada.",
-    image: "/highlights/hackhathon.png",
-    imageAlt: "Equipe premiada no Hackathon Show Rural Coopavel",
-  },
-  {
-    title: "Visita à Itaipu Parquetec",
-    description:
-      "Contato com um ecossistema de inovação e tecnologia, fortalecendo conexões, repertório técnico e visão de produto para soluções aplicadas ao agronegócio.",
-    image: "/highlights/itaipu.png",
-    imageAlt: "Equipe em visita à Itaipu Parquetec",
-  },
-  {
-    title: "Ambiente de testes em hidroponia",
-    description:
-      "Estrutura usada para testes, observação e validação da solução em hidroponia, apoiando decisões de produto e melhorias para monitoramento inteligente.",
-    image: "/highlights/summit.png",
-    imageAlt: "Ambiente de hidroponia usado para testes",
-  },
-];
-
-const HighlightsPage: React.FC = () => {
-  const [isFadingIn, setIsFadingIn] = useState(false);
-
-  useEffect(() => {
-    setIsFadingIn(true);
-  }, []);
+const Highlights = () => {
+  const [selected, setSelected] = useState<Highlight | null>(null);
 
   return (
-    <div className="p-8">
-      <h1 className="mb-6 text-3xl font-bold">Destaques</h1>
+    <div>
+      <PageHeader
+        command="open destaques.img"
+        title="Destaques"
+        description="Registros da trajetória da Folhastech: programas de inovação, hackathon e validações da solução em ambiente real."
+      />
 
-      <div
-        className={`grid grid-cols-1 gap-6 lg:grid-cols-2 transition-opacity duration-1000 ${
-          isFadingIn ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        {highlights.map((highlight) => (
-          <article
-            key={highlight.title}
-            className="flex flex-col overflow-hidden rounded-lg border bg-white shadow-md"
-          >
-            <div className="h-64 w-full overflow-hidden bg-gray-200">
-              <img
-                src={highlight.image}
-                alt={highlight.imageAlt}
-                className="h-full w-full object-cover object-center"
-              />
-            </div>
-
-            <div className="flex flex-1 flex-col gap-3 p-5">
-              <h2 className="text-2xl font-bold">{highlight.title}</h2>
-              <p className="leading-relaxed text-gray-700">
-                {highlight.description}
-              </p>
-            </div>
-          </article>
+      <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {highlights.map((h) => (
+          <li key={h.title}>
+            <figure className="group h-full overflow-hidden rounded-lg border border-line bg-surface transition-colors hover:border-accent/50">
+              <button
+                type="button"
+                onClick={() => setSelected(h)}
+                className="block w-full overflow-hidden bg-raised"
+                aria-label={`Ampliar: ${h.title}`}
+              >
+                <Image
+                  src={h.image}
+                  alt={h.imageAlt}
+                  width={h.width}
+                  height={h.height}
+                  sizes="(min-width: 1280px) 320px, (min-width: 640px) 45vw, 100vw"
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </button>
+              <figcaption className="p-4">
+                <p className="text-[11px] uppercase tracking-[0.16em] text-accent">{h.context}</p>
+                <p className="mt-1.5 font-semibold">{h.title}</p>
+                <p className="mt-2 font-sans text-sm leading-relaxed text-muted">{h.description}</p>
+              </figcaption>
+            </figure>
+          </li>
         ))}
-      </div>
+      </ul>
+
+      <Modal open={!!selected} onClose={() => setSelected(null)} title={selected?.title ?? ""} subtitle={selected?.context}>
+        {selected && (
+          <figure>
+            <Image
+              src={selected.image}
+              alt={selected.imageAlt}
+              width={selected.width}
+              height={selected.height}
+              sizes="(min-width: 1024px) 1024px, 100vw"
+              className="max-h-[65dvh] w-full bg-black object-contain"
+            />
+            <figcaption className="p-5 font-sans text-sm leading-relaxed text-fg/85">{selected.description}</figcaption>
+          </figure>
+        )}
+      </Modal>
     </div>
   );
 };
 
-export default HighlightsPage;
+export default Highlights;
