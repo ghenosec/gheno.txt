@@ -26,18 +26,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0c0a" },
-    { media: "(prefers-color-scheme: light)", color: "#f0ede4" },
-  ],
+  themeColor: "#f0ede4",
 };
 
-// Aplica o tema antes da primeira pintura: preferência salva > preferência do sistema.
-const themeScript = `try{var t=localStorage.getItem('gheno:theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){}`;
+// Aplica o tema antes da primeira pintura: light por padrão; dark só se o visitante escolher.
+const themeScript = `try{var t=localStorage.getItem('gheno:theme');if(t!=='dark')t='light';document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" data-theme="dark" suppressHydrationWarning>
+    <html lang="pt-BR" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
