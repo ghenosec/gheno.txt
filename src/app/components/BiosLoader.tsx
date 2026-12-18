@@ -19,9 +19,11 @@ const BOOT_LINES = [
   "GH-OS is ready to use.",
 ];
 
-const LINE_MS = 110;
+const BOOT_MS = 5000;
+const END_PAUSE_MS = 350;
+const LINE_MS = Math.round((BOOT_MS - END_PAUSE_MS) / BOOT_LINES.length);
 
-/** Sequência de boot (~1,8s). Qualquer tecla ou o botão "pular" encerra na hora. */
+/** Sequência de boot (~5s). Qualquer tecla ou o botão "pular" encerra na hora. */
 export default function BiosLoader({ onComplete }: { onComplete: () => void }) {
   const [count, setCount] = useState(0);
   const done = useRef(false);
@@ -38,7 +40,7 @@ export default function BiosLoader({ onComplete }: { onComplete: () => void }) {
       setCount((c) => {
         if (c >= BOOT_LINES.length) {
           clearInterval(timer);
-          setTimeout(end, 350);
+          setTimeout(end, END_PAUSE_MS);
           return c;
         }
         return c + 1;
