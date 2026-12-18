@@ -11,10 +11,10 @@ Precisava de um site para ser meu currículo e portfólio. Depois de ver vários
 
 ## Como funciona
 
-- **Boot (`/`)** — sequência de inicialização de ~2s com barra de progresso. Pode ser pulada com qualquer tecla ou pelo botão "Pular". Depois da primeira visita (ou com `prefers-reduced-motion`), vai direto para a tela START.
+- **Boot (`/`)** — sequência de inicialização de ~5s com barra de progresso. Pode ser pulada com qualquer tecla ou pelo botão "Pular". Depois da primeira visita (ou com `prefers-reduced-motion`), vai direto para a tela START.
 - **Desktop (`/resume`)** — barra de menu do sistema, explorador lateral de arquivos e uma janela de aplicação. Cada seção é um arquivo (`readme.txt`, `sobre.txt`, `experiencia.log`, `projetos/`, `destaques.img`) e fica na URL (`/resume#projects`), então links diretos e o botão voltar funcionam. No celular, o explorador vira um dock inferior.
 - **Janela** — o botão de fechar volta ao `readme.txt`; no `readme.txt`, ele "desliga" e volta para a tela inicial.
-- **Temas** — dark (identidade original, verde fósforo) e light (papel de manual antigo). Na primeira visita segue o sistema operacional; a escolha fica salva no navegador. O boot é sempre escuro, como uma BIOS.
+- **Temas** — dark (identidade original, verde fósforo) e light (papel de manual antigo). O light é o padrão para todos; o dark continua disponível no botão de tema e a escolha fica salva no navegador. O boot é sempre escuro, como uma BIOS.
 - **Modais** — projetos, certificados, currículo e fotos dos destaques abrem em janelas sobre `<dialog>` nativo (Esc fecha, foco preso e devolvido).
 
 ## Estrutura
