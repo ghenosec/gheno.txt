@@ -3,20 +3,8 @@
 @tailwind utilities;
 
 /* Tokens em RGB para permitir opacidade no Tailwind (bg-accent/10). */
-:root,
-[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: 10 12 10;
-  --surface: 17 20 17;
-  --raised: 25 29 25;
-  --line: 38 44 38;
-  --fg: 228 234 226;
-  --muted: 139 149 137;
-  --accent: 74 222 128;
-  --accent-fg: 5 30 14;
-}
-
 /* Light: papel de manual de computador antigo, tinta escura e verde de fósforo apagado. */
+:root,
 [data-theme="light"] {
   color-scheme: light;
   --bg: 240 237 228;
@@ -27,6 +15,18 @@
   --muted: 92 98 88;
   --accent: 21 122 58;
   --accent-fg: 255 255 255;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: 10 12 10;
+  --surface: 17 20 17;
+  --raised: 25 29 25;
+  --line: 38 44 38;
+  --fg: 228 234 226;
+  --muted: 139 149 137;
+  --accent: 74 222 128;
+  --accent-fg: 5 30 14;
 }
 
 html {
